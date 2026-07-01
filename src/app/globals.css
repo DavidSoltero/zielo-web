@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter-var);
+  --font-serif: var(--font-playfair-var);
+
+  /* Fondos */
+  --color-sky-pale: #F5FAFF;
+  --color-sky: #EAF3FD;
+  --color-sky-mid: #C5DFFA;
+  --color-gray-soft: #F0F3F7;
+  --color-cream: #FAF9F7;
+
+  /* Azules de marca */
+  --color-blue: #2D6AA5;
+  --color-blue-mid: #2566A0;
+  --color-blue-deep: #1A4A7A;
+
+  /* Texto */
+  --color-ink: #0D1F33;
+  --color-slate: #4A6A86;
+
+  /* Acentos cálidos */
+  --color-sand: #EDE7DD;
+  --color-coffee: #8B6349;
+}
+
+html {
+  /* scroll-behavior manejado por Lenis; se mantiene para reduced-motion */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Autoridad tipográfica: líneas equilibradas en titulares, sin huérfanas en cuerpo */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Foco visible por teclado (accesibilidad), sin afectar al foco por ratón */
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Animaciones cinemáticas ─────────────────────────────────── */
+
+@keyframes zielo-steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scaleX(1);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-72px) scaleX(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes zielo-steam-rise {
+    0%, 100% { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Altura del hero cinemático */
+.cinematic-scroll-wrapper {
+  height: 280vh;
+}
+@media (min-width: 768px) {
+  .cinematic-scroll-wrapper {
+    height: 380vh;
+  }
+}
+
+/* Altura del hero 3D (prototipo R3F): scroll para mover/rotar el café */
+.hero3d-wrapper {
+  height: 200vh;
+}
+
+/* Altura del Frame Sequence Hero: distancia de scroll para el scrub de frames */
+.frameseq-wrapper {
+  height: 600vh;
+}
+@media (max-width: 767px) {
+  .frameseq-wrapper {
+    height: 500vh;
+  }
+}
+
+/* Compensa el header fijo al navegar por anclas */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
